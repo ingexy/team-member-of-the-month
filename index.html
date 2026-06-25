@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team Member of the Month – Snap</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #f0d080;
+    --dark: #1a1a2e;
+    --panel: #22223b;
+    --text: #f0ece2;
+    --muted: #a09880;
+    --accent: #ffe066;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 16px 60px;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--gold-light);
+    letter-spacing: 0.12em;
+    text-align: center;
+    margin-bottom: 6px;
+  }
+  .subtitle {
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 36px;
+  }
+
+  .container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    width: 100%;
+    max-width: 980px;
+  }
+
+  /* FORM PANEL */
+  .form-panel {
+    background: var(--panel);
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+    font-weight: 700;
+  }
+
+  .field-group { display: flex; flex-direction: column; gap: 5px; }
+
+  .row { display: flex; gap: 12px; }
+  .row .field-group { flex: 1; }
+
+  label {
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  input, select, textarea {
+    background: #12122a;
+    border: 1px solid #3a3a5c;
+    border-radius: 6px;
+    color: var(--text);
+    font-family: 'Lato', sans-serif;
+    font-size: 0.9rem;
+    padding: 9px 12px;
+    width: 100%;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--gold);
+  }
+  select option { background: #12122a; }
+  textarea { resize: vertical; min-height: 90px; }
+
+  .handle-row {
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+  .handle-prefix {
+    background: #12122a;
+    border: 1px solid #3a3a5c;
+    border-right: none;
+    border-radius: 6px 0 0 6px;
+    color: var(--gold);
+    font-size: 1rem;
+    padding: 9px 10px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .handle-row input {
+    border-radius: 0 6px 6px 0;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid #3a3a5c;
+    margin: 4px 0;
+  }
+
+  /* PREVIEW PANEL */
+  .preview-panel {
+    background: #0e0e1c;
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .preview-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+
+  #preview-box {
+    background: #12122a;
+    border: 1px solid #3a3a5c;
+    border-radius: 8px;
+    padding: 18px 16px;
+    font-family: monospace;
+    font-size: 0.82rem;
+    color: #e8e0d0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    line-height: 1.65;
+    min-height: 340px;
+    flex: 1;
+    user-select: text;
+  }
+
+  .btn-copy {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+    color: #1a1a2e;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 13px 20px;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+    width: 100%;
+  }
+  .btn-copy:hover { opacity: 0.9; }
+  .btn-copy:active { transform: scale(0.98); }
+
+  .copy-confirm {
+    font-size: 0.75rem;
+    color: #7ecba1;
+    text-align: center;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    min-height: 18px;
+    transition: opacity 0.3s;
+  }
+
+  @media (max-width: 700px) {
+    .container { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<h1>✨ Team Member of the Month ✨</h1>
+<p class="subtitle">Snap Management</p>
+
+<div class="container">
+
+  <!-- FORM -->
+  <div class="form-panel">
+
+    <div class="section-label">🗓 Period</div>
+    <div class="row">
+      <div class="field-group">
+        <label>Month</label>
+        <select id="f-month">
+          <option>January</option><option>February</option><option>March</option>
+          <option>April</option><option>May</option><option>June</option>
+          <option>July</option><option>August</option><option>September</option>
+          <option>October</option><option>November</option><option>December</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label>Year</label>
+        <select id="f-year"></select>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <div class="section-label">🏆 Winner</div>
+
+    <div class="field-group">
+      <label>Full Name (displayed in spaced capitals)</label>
+      <input type="text" id="f-name" placeholder="Enter full name">
+    </div>
+
+    <div class="field-group">
+      <label>First Name (for personal congratulation line)</label>
+      <input type="text" id="f-firstname" placeholder="Enter first name">
+    </div>
+
+    <div class="field-group">
+      <label>Status / Membership Level</label>
+      <select id="f-status">
+        <option>Artist</option>
+        <option>Vip Member</option>
+        <option>Vip Gold Member</option>
+        <option>Platinum Member</option>
+        <option>Elite Member</option>
+        <option>Hall of Fame Member</option>
+        <option>Diamond Member</option>
+      </select>
+    </div>
+
+    <div class="field-group">
+      <label>Social Handle (without @)</label>
+      <div class="handle-row">
+        <span class="handle-prefix">@</span>
+        <input type="text" id="f-handle" placeholder="Enter social handle">
+      </div>
+    </div>
+
+    <hr class="divider">
+    <div class="section-label">✉️ Personal Message</div>
+
+    <div class="field-group">
+      <label>Personal message (free text)</label>
+      <textarea id="f-message" placeholder="Write your personal congratulations message here..."></textarea>
+    </div>
+
+  </div>
+
+  <!-- PREVIEW -->
+  <div class="preview-panel">
+    <div class="preview-label">📋 Caption Preview</div>
+    <div id="preview-box"></div>
+    <button class="btn-copy" onclick="copyCaption()">⧉ Copy Caption for Vero</button>
+    <div class="copy-confirm" id="copy-msg"></div>
+  </div>
+
+</div>
+
+<script>
+  // Populate year dropdown
+  const yearSel = document.getElementById('f-year');
+  const currentYear = new Date().getFullYear();
+  for (let y = currentYear - 1; y <= currentYear + 3; y++) {
+    const opt = document.createElement('option');
+    opt.value = y;
+    opt.textContent = y;
+    if (y === currentYear) opt.selected = true;
+    yearSel.appendChild(opt);
+  }
+
+  // Set current month
+  const monthSel = document.getElementById('f-month');
+  monthSel.selectedIndex = new Date().getMonth();
+
+  // Spaced capitals helper
+  function spacedCaps(str) {
+    return str.trim().toUpperCase().split('').join(' ');
+  }
+
+  function buildCaption() {
+    const month    = monthSel.value;
+    const year     = yearSel.value;
+    const name     = document.getElementById('f-name').value.trim();
+    const fname    = document.getElementById('f-firstname').value.trim();
+    const status   = document.getElementById('f-status').value;
+    const handle   = document.getElementById('f-handle').value.trim();
+    const message  = document.getElementById('f-message').value.trim();
+
+    const nameDisplay = name ? spacedCaps(name) : 'N A M E';
+    const firstRaw = fname || 'First Name';
+    const firstDisplay = firstRaw.charAt(0).toUpperCase() + firstRaw.slice(1);
+    const handleDisplay = handle || '';
+
+    return [
+      '✨    TEAM MEMBER OF THE MONTH     ✨',
+      '  ━━━━━━━━━━━━━━━━━━',
+      ` 🌟  ${month} ${year}    ${nameDisplay}  🌟`,
+      '.',
+      `Snap ${status} -  @${handleDisplay}`,
+      '━━━━━━━━━━━━━━━━━━',
+      '✨ C O N G R A T U L A T I O N S ✨',
+      message || 'PERSONAL MESSAGE GOES HERE',
+      '',
+      `Congratulations, ${firstDisplay} — very well deserved. This award is worth 3 Membership Points towards your membership level`,
+      '.',
+      'Elaine',
+      'Snap Management',
+      '━━━━━━━━━━━━━━━━━━',
+      '.',
+      '・───・✧✼✧・───・',
+      '.',
+      'FOR INTERNAL USE ONLY',
+      `#snap_featured_${handleDisplay}`,
+      `#snaptotm_${handleDisplay}`,
+      '.',
+      '#Community #snap_community #teammember #snaprecognition',
+      '.',
+    ].join('\n');
+  }
+
+  function updatePreview() {
+    document.getElementById('preview-box').textContent = buildCaption();
+  }
+
+  // Listen to all inputs
+  document.querySelectorAll('input, select, textarea').forEach(el => {
+    el.addEventListener('input', updatePreview);
+    el.addEventListener('change', updatePreview);
+  });
+
+  function copyCaption() {
+    const text = buildCaption();
+    const msg = document.getElementById('copy-msg');
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => {
+        msg.textContent = '✓ Copied! Ready to paste in Vero.';
+        setTimeout(() => msg.textContent = '', 3000);
+      }).catch(() => fallbackCopy(text, msg));
+    } else {
+      fallbackCopy(text, msg);
+    }
+  }
+
+  function fallbackCopy(text, msg) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try {
+      document.execCommand('copy');
+      msg.textContent = '✓ Copied! Ready to paste in Vero.';
+    } catch (e) {
+      msg.textContent = '⚠ Could not copy. Please select and copy manually.';
+    }
+    document.body.removeChild(ta);
+    setTimeout(() => msg.textContent = '', 3000);
+  }
+
+  // Initial render
+  updatePreview();
+</script>
+</body>
+</html>
